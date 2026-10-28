@@ -4,3 +4,4 @@ src/elfldr-ps5-*.elf
 src/kexp-*.bin
 src/ps5-unified-autoloader*.elf
 build_dir/
+.for_reference/

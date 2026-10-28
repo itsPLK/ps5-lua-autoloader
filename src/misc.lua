@@ -19,6 +19,18 @@ function errorf(fmt, ...)
     error(string.format(fmt, ...))
 end
 
+function compare_version(a, b)
+    if not a or not b then return 0 end
+    local a_maj, a_min = tostring(a):match("^(%d+)%.(%d+)")
+    local b_maj, b_min = tostring(b):match("^(%d+)%.(%d+)")
+    a_maj, a_min = tonumber(a_maj) or 0, tonumber(a_min) or 0
+    b_maj, b_min = tonumber(b_maj) or 0, tonumber(b_min) or 0
+    if a_maj == b_maj then
+        return a_min - b_min
+    end
+    return a_maj - b_maj
+end
+
 function prepare_arguments(...)
     local s = ""
     for i,v in ipairs(arg) do

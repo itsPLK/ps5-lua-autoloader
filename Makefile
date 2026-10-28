@@ -29,9 +29,12 @@ $(ZIP_FILE): $(SRC_FILES)
 	sed -i.bak "s/@@VERSION@@/$(RELEASE_VERSION)/g" build_dir/$(ZIP_DIR_NAME)/main.lua && rm build_dir/$(ZIP_DIR_NAME)/main.lua.bak
 	# Replace elfldr filename in elf_loader.lua
 	sed -i.bak "s/@@ELFLDR_FILE@@/$(ELFLDR_FILE)/g" build_dir/$(ZIP_DIR_NAME)/elf_loader.lua && rm build_dir/$(ZIP_DIR_NAME)/elf_loader.lua.bak
-	# Replace elfldr and kexp filenames in p2jb.lua
-	sed -i.bak "s/@@ELFLDR_FILE@@/$(ELFLDR_FILE)/g" build_dir/$(ZIP_DIR_NAME)/p2jb.lua && rm build_dir/$(ZIP_DIR_NAME)/p2jb.lua.bak
-	sed -i.bak "s/@@KEXP_FILE@@/$(KEXP_FILE)/g" build_dir/$(ZIP_DIR_NAME)/p2jb.lua && rm build_dir/$(ZIP_DIR_NAME)/p2jb.lua.bak
+	# Replace elfldr and kexp filenames in relapse.lua
+	sed -i.bak "s/@@ELFLDR_FILE@@/$(ELFLDR_FILE)/g" build_dir/$(ZIP_DIR_NAME)/relapse.lua && rm build_dir/$(ZIP_DIR_NAME)/relapse.lua.bak
+	sed -i.bak "s/@@KEXP_FILE@@/$(KEXP_FILE)/g" build_dir/$(ZIP_DIR_NAME)/relapse.lua && rm build_dir/$(ZIP_DIR_NAME)/relapse.lua.bak
+	# Replace elfldr and kexp filenames in kexp.lua
+	sed -i.bak "s/@@ELFLDR_FILE@@/$(ELFLDR_FILE)/g" build_dir/$(ZIP_DIR_NAME)/kexp.lua && rm build_dir/$(ZIP_DIR_NAME)/kexp.lua.bak
+	sed -i.bak "s/@@KEXP_FILE@@/$(KEXP_FILE)/g" build_dir/$(ZIP_DIR_NAME)/kexp.lua && rm build_dir/$(ZIP_DIR_NAME)/kexp.lua.bak
 	# Replace unified autoloader filename in autoload.lua
 	sed -i.bak "s/@@UNIFIED_AUTOLOADER_FILE@@/$(UNIFIED_AUTOLOADER_FILE)/g" build_dir/$(ZIP_DIR_NAME)/autoload.lua && rm build_dir/$(ZIP_DIR_NAME)/autoload.lua.bak
 	(cd build_dir && zip -r ../$(ZIP_FILE) $(ZIP_DIR_NAME))
@@ -39,7 +42,7 @@ $(ZIP_FILE): $(SRC_FILES)
 	echo "Created $(ZIP_FILE)"
 
 clean:
-	rm -rf build_dir savedata-*.zip
+	rm -rf build_dir ps5-lua-autoloader-*.zip savedata-*.zip
 
 .PHONY: all clean print-version
 print-version:

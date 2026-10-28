@@ -405,23 +405,34 @@ function main()
 
     FW_VERSION = get_version()
 
-    send_ps_notification(string.format("\n\nPS5 Lua Autoloader %s by PLK\n\n%s %s\nGame: %s\n\n", LUA_LOADER_VERSION, string.upper(PLATFORM), FW_VERSION, game_name))
+    send_ps_notification(string.format("PS5 Lua Autoloader %s by PLK\n\n%s %s\nGame: %s", LUA_LOADER_VERSION, string.upper(PLATFORM), FW_VERSION, game_name))
 
     if PLATFORM ~= "ps5" then
         notify(string.format("This only works on ps5 (current %s %s)", PLATFORM, FW_VERSION))
         return
     end
 
+    local has_net = get_current_ip() ~= nil
+    local relapse_supported = compare_version(FW_VERSION, "7.00") >= 0 and
+                              compare_version(FW_VERSION, "13.60") <= 0 and
+                              FW_VERSION ~= "9.05"
+
     if FORCE_LAPSE_EXPLOIT then
         kernel_exploit_lua = "lapse.lua"
-    elseif tonumber(FW_VERSION) <= 7.61 then
+    elseif relapse_supported and has_net then
+        kernel_exploit_lua = "relapse.lua"
+    elseif compare_version(FW_VERSION, "7.61") <= 0 then
         kernel_exploit_lua = "umtx.lua"
-    elseif tonumber(FW_VERSION) <= 10.01 then
+    elseif compare_version(FW_VERSION, "10.01") <= 0 then
         kernel_exploit_lua = "lapse.lua"
+    elseif compare_version(FW_VERSION, "13.60") <= 0 then
+        kernel_exploit_lua = "relapse.lua"
     else
         notify(string.format("Unsupported firmware version (%s %s)", PLATFORM, FW_VERSION))
         return
     end
+
+    send_ps_notification(string.format("Selected exploit: %s\n(network active: %s)", kernel_exploit_lua, tostring(has_net)))
 
     thread.init()
 

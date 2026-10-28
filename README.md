@@ -1,7 +1,7 @@
 <h1 align="center">PS5 Lua Autoloader</h1>
 <h3 align="center">Fork of <a href="https://github.com/shahrilnet/remote_lua_loader">remote_lua_loader</a></h3>
 &nbsp;
-<p align="center">Automatically loads your .elf, .bin and .lua payloads.<br>Supports PS5 firmwares up to 10.01.</p>
+<p align="center">Automatically loads your .elf, .bin and .lua payloads.<br>Supports PS5 firmwares up to 13.60.</p>
 
 <p align="center">
     <b>Other Autoloaders:</b><br>
@@ -41,6 +41,12 @@ For a fixed, automated payload chain, you can configure payloads manually:
   Follow the steps in [SETUP.md](SETUP.md) to prepare and import the savedata for your Lua-compatible game.
 
 > **Note:** When an `autoload.txt` config is found, Payload Manager is **not** launched automatically. If you also want Payload Manager available, place `pldmgr.elf` in your `ps5_autoloader` directory and add it to `autoload.txt`.
+
+> [!NOTE]
+> **Exploit Selection & Network Requirements:**
+> - **Relapse (FW 7.00–13.60)** requires an active network interface (Wi-Fi or Ethernet connected to a local network; Internet access is not required).
+> - On FW 7.00–13.60 (except 9.05), Relapse is used when an active network interface is detected.
+> - If offline, the autoloader automatically falls back to **UMTX** (FW ≤ 7.61) or **Lapse** (FW ≤ 10.01). On FW 10.20–13.60, an active network interface is required.
 
 ## Game Compatibility
 
@@ -109,6 +115,7 @@ ftpsrv.elf
 * al-azif - parts and information grabbed from his sdk, aswell as from his ftp server
 * horror - for the notification popup and ftp server payloads
 * ufm42 - for kexp
+* notmaj0r - for porting the relapse kernel exploit to lua
 * everyone else who shared their knowledge with the community
 
 ## Disclaimer
