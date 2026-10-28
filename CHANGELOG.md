@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.2
+- **Relapse Kernel Exploit**:
+    - Added [Relapse](https://github.com/notmaj0r/remote_lua_loader) kernel exploit ported to Lua by [notmaj0r](https://github.com/notmaj0r).
+    - Preferred exploit for FW 7.00–13.60 (except 9.05) when an active network connection (Wi-Fi or Ethernet) is detected.
+    - Automatically falls back to **UMTX** (FW ≤ 7.61) or **Lapse** (FW ≤ 10.01) if no active network interface is detected.
+    - Integrated [ps5-kexp](https://github.com/itsPLK/ps5-kexp) shellcode loader to execute kernel r/w initialization and hand off to elfldr.
+- **Unified Autoloader**:
+    - Transitioned to [ps5-unified-autoloader](https://github.com/itsPLK/ps5-unified-autoloader) (which internally handles `autoload.txt` config parsing and payload manager fallback).
+    - Simplified `autoload.lua` to launch `elfldr` and deliver the unified autoloader payload.
+    - Added port check (`is_port_open(9021)`) to prevent elfldr crashing on consecutive runs.
+- **Dependency & Build Updates**:
+    - Updated [elfldr](https://github.com/itsPLK/ps5-elfldr) to `v0.27-b57d0e9`.
+    - Updated [ps5-kexp](https://github.com/itsPLK/ps5-kexp) to `v0.8-24cf6e5`.
+    - Updated [ps5-unified-autoloader](https://github.com/itsPLK/ps5-unified-autoloader) to `v0.1.6-e7093cd` (includes bundled Payload Manager v0.6.3).
+    - Updated dependency download script (`scripts/download_deps.sh`) to download release assets matching pinned submodule revisions.
+
 ## v1.1
 - **Payload Manager (New Default ELF)**: It handles payload loading after the game app is closed, improving the stability of payloads like **etaHEN** and **kstuff**.
     - **Note on Compatibility**: Your existing autoload configurations will continue to work as they did before.
