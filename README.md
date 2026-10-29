@@ -1,12 +1,14 @@
 <h1 align="center">PS5 Lua Autoloader</h1>
 <h3 align="center">Fork of <a href="https://github.com/shahrilnet/remote_lua_loader">remote_lua_loader</a></h3>
 &nbsp;
-<p align="center">Automatically loads your .elf, .bin and .lua payloads.<br>Supports PS5 firmwares up to 13.60.</p>
+<p align="center">Automatically loads your .elf payloads.<br>Supports PS5 firmwares up to 13.60.</p>
 
 <p align="center">
     <b>Other Autoloaders:</b><br>
-    <a href="https://github.com/itsPLK/ps5-y2jb-autoloader">PS5 Y2JB Autoloader</a> | 
-    <a href="https://github.com/itsPLK/ps5-bdjb-autoloader">PS5 BD-JB Autoloader</a>
+    <a href="https://github.com/itsPLK/ps5-y2jb-autoloader">Y2JB</a> | 
+    <a href="https://github.com/itsPLK/ps5-bdjb-autoloader">BD-JB</a> | 
+    <a href="https://github.com/itsPLK/ps5-webkit-autoloader">WebKit</a> | 
+    <a href="https://github.com/itsPLK/ps5-yarpe-autoloader">yarpe</a>
 </p>
 
 
@@ -71,6 +73,8 @@ Currently this loader is compatible with the following games:
 | Nora Princess and Crying Cat 2                 | CUSA13586  |
 | Nora Princess and Stray Cat Heart HD           | CUSA13303  |
 | Raspberry Cube                                 | CUSA16074  |
+| Tonari ni Kanojo no Iru Shiawase Curious Queen | CUSA19555  |
+| Tonari ni Kanojo no Iru Shiawase Two Farce     | CUSA09825  |
 | Tonari ni Kanojo no Iru Shiawase Winter Guest  | CUSA11977  |
 
 **Note**:  Demos require latest firmware to download from PSN

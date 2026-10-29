@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.2.1
+- **Unified Autoloader**:
+    - Updated [ps5-unified-autoloader](https://github.com/itsPLK/ps5-unified-autoloader) to `v0.1.7-abc3b82`.
+        - Adds support for 2 more games: *Tonari ni Kanojo no Iru Shiawase Curious Queen* (CUSA19555) and *Tonari ni Kanojo no Iru Shiawase Two Farce* (CUSA09825).
+
 ## v1.2
 - **Relapse Kernel Exploit**:
     - Added [Relapse](https://github.com/notmaj0r/remote_lua_loader) kernel exploit ported to Lua by [notmaj0r](https://github.com/notmaj0r).
