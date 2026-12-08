@@ -1,4 +1,4 @@
-VERSION    := 1.2.1
+VERSION    := 1.3.0
 
 # Git info for versioning
 GIT_HASH   := $(shell git rev-parse --short HEAD 2>/dev/null || echo "unknown")

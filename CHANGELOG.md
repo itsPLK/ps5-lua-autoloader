@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.3.0
+- **Relapse Kernel Exploit**:
+    - KASLR leak now works fully offline — no active network interface required.
+    - Relapse is now the default exploit on FW 7.00–13.60 regardless of network state (except 9.05, which uses **Lapse**).
+    - **UMTX** remains the exploit for FW below 7.00.
+- **Dependency Updates**:
+    - Updated [elfldr](https://github.com/itsPLK/ps5-elfldr) to `v0.28-8e1af35`.
+    - Updated [ps5-unified-autoloader](https://github.com/itsPLK/ps5-unified-autoloader) to `v0.1.8-eb06156`.
+        - Includes bundled [Payload Manager](https://github.com/itsPLK/ps5-payload-manager) v0.6.6.
+
 ## v1.2.1
 - **Unified Autoloader**:
     - Updated [ps5-unified-autoloader](https://github.com/itsPLK/ps5-unified-autoloader) to `v0.1.7-abc3b82`.

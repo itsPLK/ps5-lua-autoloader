@@ -45,10 +45,10 @@ For a fixed, automated payload chain, you can configure payloads manually:
 > **Note:** When an `autoload.txt` config is found, Payload Manager is **not** launched automatically. If you also want Payload Manager available, place `pldmgr.elf` in your `ps5_autoloader` directory and add it to `autoload.txt`.
 
 > [!NOTE]
-> **Exploit Selection & Network Requirements:**
-> - **Relapse (FW 7.00–13.60)** requires an active network interface (Wi-Fi or Ethernet connected to a local network; Internet access is not required).
-> - On FW 7.00–13.60 (except 9.05), Relapse is used when an active network interface is detected.
-> - If offline, the autoloader automatically falls back to **UMTX** (FW ≤ 7.61) or **Lapse** (FW ≤ 10.01). On FW 10.20–13.60, an active network interface is required.
+> **Exploit Selection:**
+> - **Relapse** is the default exploit on FW 7.00–13.60.
+> - On FW 9.05, **Lapse** is used instead.
+> - On FW below 7.00, **UMTX** is used (up to 7.61). Firmware above 13.60 is not supported.
 
 ## Game Compatibility
 
