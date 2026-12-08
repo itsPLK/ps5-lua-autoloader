@@ -419,14 +419,12 @@ function main()
 
     if FORCE_LAPSE_EXPLOIT then
         kernel_exploit_lua = "lapse.lua"
-    elseif relapse_supported and has_net then
+    elseif relapse_supported then
         kernel_exploit_lua = "relapse.lua"
     elseif compare_version(FW_VERSION, "7.61") <= 0 then
         kernel_exploit_lua = "umtx.lua"
     elseif compare_version(FW_VERSION, "10.01") <= 0 then
         kernel_exploit_lua = "lapse.lua"
-    elseif compare_version(FW_VERSION, "13.60") <= 0 then
-        kernel_exploit_lua = "relapse.lua"
     else
         notify(string.format("Unsupported firmware version (%s %s)", PLATFORM, FW_VERSION))
         return
